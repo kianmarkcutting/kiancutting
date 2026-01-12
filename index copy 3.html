@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kian Cutting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="https://i.ibb.co/RTyyWyC0/Asset-14x.png" type="image/png">
+    <meta name="description" content="Kian provides expert IT support and hardware solutions—from custom PC builds to smart home setups and repair services. Practical, tech-driven, and tech-savvy.">
+    <style>
+        /* Custom CSS for animations and effects */
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #6d28d9, #8b5cf6);
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .project-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .skill-bar {
+            height: 6px;
+            background-color: #333;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #6d28d9, #8b5cf6);
+            transition: width 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #6d28d9, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .gradient-bg {
+            background: linear-gradient(90deg, #6d28d9, #8b5cf6);
+        }
+        .gradient-border {
+            border-image: linear-gradient(90deg, #6d28d9, #8b5cf6) 1;
+        }
+        @keyframes spin-slow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 20s linear infinite;
+        }
+        
+        /* Mobile menu animations */
+        #mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+        
+        #mobile-menu.show {
+            max-height: 500px;
+        }
+        
+        .menu-item {
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        
+        #mobile-menu.show .menu-item {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        #mobile-menu.show .menu-item:nth-child(1) {
+            transition-delay: 0.1s;
+        }
+        
+        #mobile-menu.show .menu-item:nth-child(2) {
+            transition-delay: 0.2s;
+        }
+        
+        #mobile-menu.show .menu-item:nth-child(3) {
+            transition-delay: 0.3s;
+        }
+        
+        #mobile-menu.show .menu-item:nth-child(4) {
+            transition-delay: 0.4s;
+        }
+        
+        /* Hamburger icon animation */
+        #menu-btn i {
+            transition: transform 0.3s ease;
+        }
+        
+        #menu-btn.active i {
+            transform: rotate(90deg);
+        }
+
+        /* View My Work button animation */
+        .view-work-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            z-index: 1;
+        }
+
+        .view-work-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #8b5cf6, #6d28d9);
+            z-index: -1;
+            transition: all 0.4s ease;
+            opacity: 1;
+        }
+
+        .view-work-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3);
+        }
+
+        .view-work-btn:hover::before {
+            background: linear-gradient(90deg, #6d28d9, #8b5cf6);
+        }
+
+        .view-work-btn:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        /* Learn More button animation */
+        .learn-more-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            z-index: 1;
+            border: 1px solid #8b5cf6;
+        }
+
+        .learn-more-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(139, 92, 246, 0.2), rgba(109, 40, 217, 0.2));
+            z-index: -1;
+            transition: all 0.4s ease;
+            opacity: 0;
+        }
+
+        .learn-more-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(139, 92, 246, 0.2);
+            color: #d8b4fe;
+            border-color: #d8b4fe;
+        }
+
+        .learn-more-btn:hover::before {
+            opacity: 1;
+        }
+
+        .learn-more-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Smooth scrolling for the whole document */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Enhanced Blur effect - More intense */
+        .blur-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.75rem;
+        }
+
+        .blur-content {
+            transition: filter 0.5s ease;
+            filter: blur(8px); /* Increased blur intensity */
+        }
+
+        .blur-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(26, 26, 26, 0.8); /* Darker overlay for better contrast */
+            backdrop-filter: blur(2px); /* Additional blur for overlay */
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+
+        .blur-container:hover .blur-content {
+            filter: blur(0);
+        }
+
+        .blur-container:hover .blur-overlay {
+            opacity: 0;
+            pointer-events: none;
+            backdrop-filter: blur(0);
+        }
+
+        /* LinkedIn button animation - Updated with gradient and flip effect */
+        .linkedin-btn-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 20;
+            transition: all 0.4s ease;
+        }
+
+        .linkedin-btn {
+            position: relative;
+            overflow: hidden;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .linkedin-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, #0077b5, #00a0dc);
+            z-index: -1;
+            transition: all 0.3s ease;
+        }
+
+        .linkedin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 119, 181, 0.3);
+        }
+
+        .linkedin-btn:hover::before {
+            background: linear-gradient(90deg, #00a0dc, #0077b5);
+        }
+
+        .linkedin-btn i {
+            margin-right: 6px;
+            transition: transform 0.3s ease;
+        }
+
+        .linkedin-btn:hover i {
+            transform: scale(1.1);
+        }
+
+        .blur-overlay p {
+            transition: all 0.5s ease;
+            margin-bottom: 16px;
+            font-size: 1.25rem;
+            font-weight: 500;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .blur-container:not(:hover) .blur-overlay p {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .blur-container:hover .blur-overlay p {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+    </style>
+</head>
+<body class="bg-[#212121] text-gray-200 font-sans">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-[#212121] bg-opacity-90 backdrop-blur-sm z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="#" class="flex items-center smooth-scroll">
+                        <img src="https://i.ibb.co/tG4SRLN/K1AN-3.png" alt="K1AN Logo" class="h-8">
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link px-3 py-2 text-sm font-medium hover:text-purple-300 smooth-scroll">Home</a>
+                    <a href="#about" class="nav-link px-3 py-2 text-sm font-medium hover:text-purple-300 smooth-scroll">About</a>
+                    <a href="#skills" class="nav-link px-3 py-2 text-sm font-medium hover:text-purple-300 smooth-scroll">Skills</a>
+                    <a href="#projects" class="nav-link px-3 py-2 text-sm font-medium hover:text-purple-300 smooth-scroll">Projects</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden bg-[#2a2a2a]">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800 menu-item smooth-scroll">Home</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800 menu-item smooth-scroll">About</a>
+                <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800 menu-item smooth-scroll">Skills</a>
+                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800 menu-item smooth-scroll">Projects</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with larger circular border -->
+    <section id="home" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="fade-in">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+                    Hi, I'm <span class="gradient-text">KIAN</span>
+                </h1>
+                <h2 class="text-2xl md:text-3xl text-gray-400 mb-6">
+                    IT Support & Hardware Maintenance
+                </h2>
+                <p class="text-gray-400 mb-8 max-w-lg">
+                    I design practical, tech-driven solutions that merge hands-on hardware knowledge with creative digital design—whether it's building custom PCs, crafting smart home setups, or performing hardware repair.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#projects" class="view-work-btn text-white px-6 py-3 rounded-lg font-medium transition duration-300 smooth-scroll">
+                        View My Work
+                    </a>
+                    <a href="#about" class="learn-more-btn border border-purple-600 text-purple-400 px-6 py-3 rounded-lg font-medium transition duration-300 smooth-scroll">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+            <div class="flex justify-center fade-in">
+                <div class="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96">
+                    <!-- Larger gradient border with increased size -->
+                    <div class="absolute inset-0 bg-purple-900 rounded-full opacity-20 blur-xl"></div>
+                    <div class="absolute inset-0 rounded-full overflow-hidden">
+                        <div class="w-full h-full animate-spin-slow" style="background: conic-gradient(from 0deg, #6d28d9, #8b5cf6, #6d28d9);"></div>
+                    </div>
+                    <div class="absolute inset-2 rounded-full bg-[#212121]"></div>
+                    <img src="https://www.svgrepo.com/show/508699/landscape-placeholder.svg" 
+                         alt="Developer" 
+                         class="relative w-full h-full rounded-full object-cover border-4 border-[#212121]">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-[#2a2a2a] rounded-xl my-12">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">About <span class="gradient-text">Me</span></h2>
+            <div class="w-20 h-1 gradient-bg mx-auto"></div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="fade-in">
+                <h3 class="text-2xl font-semibold mb-6">Who am I?</h3>
+                <p class="text-gray-400 mb-6">
+                    I'm an IT technician and creative tech enthusiast with a passion for both hardware and software. In my current IT support role, I manage systems, troubleshoot issues, and ensure technical operations run smoothly.
+                </p>
+                <p class="text-gray-400 mb-6">
+                    Beyond traditional support, I enjoy designing user interfaces and building custom PCs. I love tinkering with technology—creating and designing smart home solutions, expanding on existing ideas, and bringing innovative concepts to life. Building custom PCs keeps me hands-on with hardware, helping me continuously sharpen my technical knowledge while blending creativity with practical skills. My work bridges hands-on tech expertise with creative digital innovation.
+                </p>
+                <p class="text-gray-400 mb-8">
+                    When I'm not coding, I'm probably experimenting with generative art, exploring new music, pushing myself at the gym, or getting lost in the latest horror movies.
+                </p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="flex items-center">
+                        <i class="fas fa-calendar-alt gradient-text mr-3"></i>
+                        <div>
+                            <p class="text-gray-400 text-sm">Age</p>
+                            <p class="font-medium">21</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-map-marker-alt gradient-text mr-3"></i>
+                        <div>
+                            <p class="text-gray-400 text-sm">Location</p>
+                            <p class="font-medium">Shropshire</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-envelope gradient-text mr-3"></i>
+                        <div>
+                            <p class="text-gray-400 text-sm">Email</p>
+                            <p class="font-medium">contact@kiancutting.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-laptop-code gradient-text mr-3"></i>
+                        <div>
+                            <p class="text-gray-400 text-sm">Focus</p>
+            <p class="font-medium">IT Support & Hardware Maintenance</p>
+        </div>
+    </div>
+</div>
+</div>
+<div class="fade-in">
+    <div class="blur-container">
+        <div class="blur-content bg-[#333] p-8 rounded-xl">
+            <div class="linkedin-btn-container">
+                <a href="https://www.linkedin.com/in/kian-cutting" target="_blank" rel="noopener noreferrer" class="linkedin-btn">
+                    <i class="fab fa-linkedin-in"></i> View LinkedIn
+                </a>
+            </div>
+            <h3 class="text-xl font-semibold mb-6">My <span class="gradient-text">Experience</span></h3>
+            <div class="space-y-8">
+                <div>
+                    <div class="flex justify-between mb-2">
+                        <h4 class="font-medium">Frontend Developer & UI/UX Lead</h4>
+                        <span class="text-purple-400 text-sm">July 2025 - Present</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Osindra Technologies</p>
+                    <p class="text-gray-400 text-sm mt-2">Leading the development of user-friendly web applications and enhancing user experience through effective UI/UX design.</p>
+                </div>
+                <div>
+                    <div class="flex justify-between mb-2">
+                        <h4 class="font-medium">Information Communication Technician</h4>
+                        <span class="text-purple-400 text-sm">Sep 2024 - Present</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Wrekin College</p>
+                    <p class="text-gray-400 text-sm mt-2">Expanded on previous role by leading the maintenance of TrilbyTV digital signage and Paxton Net2 site security systems. Continued providing IT support, managing devices and accounts, and ensuring seamless connectivity across campus.</p>
+                </div>
+                <div>
+                    <div class="flex justify-between mb-2">
+                        <h4 class="font-medium">IT Technician Apprentice - Level 3</h4>
+                        <span class="text-purple-400 text-sm">Nov 2022 - Sep 2024</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Wrekin College</p>
+                    <p class="text-gray-400 text-sm mt-2">Installed and maintained IT hardware, software, and networks; provided first-line support; managed user accounts and digital signage; ensured site security; and delivered excellent service while collaborating on team objectives.</p>
+                </div>
+            </div>
+        </div>
+        <div class="blur-overlay">
+            <p class="text-white text-lg">View my full experience on LinkedIn</p>
+        </div>
+    </div>
+</div>
+</div>
+</section>
+
+  <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">My <span class="gradient-text">Skills</span></h2>
+            <div class="w-20 h-1 gradient-bg mx-auto"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 fade-in">
+            <div>
+                <h4 class="text-xl font-semibold mb-2">Hardware&nbsp;Repair</h4>
+                <div class="mb-4">
+                    <p class="text-sm mb-1">Laptop &amp; MacBook Repair</p>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 86%;"></div></div>
+                </div>
+                <div class="mb-4">
+                    <p class="text-sm mb-1">PC Building &amp; Upgrades</p>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 80%;"></div></div>
+                </div>
+                <div class="mb-4">
+                    <p class="text-sm mb-1">Diagnostics &amp; Troubleshooting</p>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 75%;"></div></div>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-xl font-semibold mb-2">IT&nbsp;Support</h4>
+                <div class="mb-4">
+                    <p class="text-sm mb-1">Windows &amp; macOS Administration</p>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 80%;"></div></div>
+                </div>
+                <div class="mb-4">
+                    <p class="text-sm mb-1">Access Control Management</p>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 84%;"></div></div>
+                </div>
+                <div class="mb-4">
+                    <p class="text-sm mb-1">Ticket Response Time</p>
+            <div class="skill-bar"><div class="skill-progress" style="width: 95%;"></div></div>
+            <p class="text-xs text-gray-500 mt-1">Consistently fast and effective resolution using help desk systems.</p>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-xl font-semibold mb-2">Professional</h4>
+                <div class="mb-4">
+                    <p class="text-sm mb-1">Team Collaboration</p>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 100%;"></div></div>
+                </div>
+                <div class="mb-4">
+                    <p class="text-sm mb-1">Customer Service</p>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 100%;"></div></div>
+                </div>
+                <div class="mb-4">
+                    <p class="text-sm mb-1">Communication</p>
+                    <div class="skill-bar"><div class="skill-progress" style="width: 100%;"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Certificate Section -->
+<!-- Needs to Apprentership Certification Badge for ICT Level 3 -->
+
+<!-- Projects Section -->
+<section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">My <span class="gradient-text">Projects</span></h2>
+        <div class="w-20 h-1 gradient-bg mx-auto"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="project-card bg-[#2a2a2a] rounded-xl p-6 hover:shadow-lg transition-all duration-300">
+            <div class="mb-4 overflow-hidden rounded-lg">
+                <img src="https://i.ibb.co/trgqn0C/remy-Kzvv-Pl-An-ZF4-unsplash-960x640.jpg" alt="Project 1" class="w-full h-48 object-cover transition-transform duration-500 hover:scale-105">
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Custom PC Builder</h3>
+            <p class="text-gray-400 mb-4">I design and price custom PC builds with compatibility checks—delivering high-performance, reliable systems tailored to your needs.</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+                <span class="text-xs bg-purple-900 bg-opacity-50 px-2 py-1 rounded">Hardware</span>
+                <span class="text-xs bg-purple-900 bg-opacity-50 px-2 py-1 rounded">Design</span>
+                <span class="text-xs bg-purple-900 bg-opacity-50 px-2 py-1 rounded">Optimization</span>
+            </div>
+            <a href="#" class="text-purple-400 hover:text-purple-300 font-medium inline-flex items-center">
+                View Project <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+        <div class="project-card bg-[#2a2a2a] rounded-xl p-6 hover:shadow-lg transition-all duration-300">
+          <div class="mb-4 overflow-hidden rounded-lg relative project-slideshow h-48 group">
+            <img src="https://i.ibb.co/DDGpd5CH/WEBSITE-MOCK-1-1.webp"
+                 alt="School Dashboard"
+                 class="absolute inset-0 w-full h-full object-cover transition-all duration-500 opacity-100 scale-100 group-hover:scale-105">
+
+            <img src="https://i.ibb.co/rN8CvtT/WEBSITE-MOCK-2.webp"
+                 alt="School Dashboard"
+                 class="absolute inset-0 w-full h-full object-cover transition-all duration-500 opacity-0 scale-100 group-hover:scale-105">
+          </div>
+          <p class="text-gray-400 mb-4">An easy-access dashboard that auto-signs users with Google OAuth and syncs Classroom, Drive and Gmail into a modern, easy-to-view interface — includes quicklinks to streamline daily tasks.</p>
+          <div class="flex flex-wrap gap-2 mb-4">
+              <span class="text-xs bg-purple-900 bg-opacity-50 px-2 py-1 rounded">Google OAuth</span>
+              <span class="text-xs bg-purple-900 bg-opacity-50 px-2 py-1 rounded">Classroom Sync</span>
+              <span class="text-xs bg-purple-900 bg-opacity-50 px-2 py-1 rounded">Drive &amp; Gmail</span>
+              <span class="text-xs bg-purple-900 bg-opacity-50 px-2 py-1 rounded">Quicklinks</span>
+              <span class="text-xs bg-purple-900 bg-opacity-50 px-2 py-1 rounded">Modern UI</span>
+          </div>
+          <a href="#" class="text-purple-400 hover:text-purple-300 font-medium inline-flex items-center">
+              View Project <i class="fas fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+        <div class="project-card bg-[#2a2a2a] rounded-xl p-6 hover:shadow-lg transition-all duration-300">
+            <div class="mb-4 overflow-hidden rounded-lg">
+                <img src="https://i.ibb.co/HcSKV8x/revendo-M7-r-J4-LF-jk-unsplash-960x640.jpg" alt="Project 3" class="w-full h-48 object-cover transition-transform duration-500 hover:scale-105">
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Hardware Repair</h3>
+            <p class="text-gray-400 mb-4">Diagnosed and repaired various hardware issues including laptop components, ensuring devices like MacBooks and Windows laptops were restored to full functionality.</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+                <span class="text-xs bg-purple-900 bg-opacity-50 px-2 py-1 rounded">Diagnostics</span>
+                <span class="text-xs bg-purple-900 bg-opacity-50 px-2 py-1 rounded">Repair</span>
+                <span class="text-xs bg-purple-900 bg-opacity-50 px-2 py-1 rounded">Hardware</span>
+            </div>
+            <a href="#" class="text-purple-400 hover:text-purple-300 font-medium inline-flex items-center">
+                View Project <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-10 bg-[#1b1b1b] text-center text-gray-500 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <p>Made by Kian Cutting</p>
+            </div>
+            <div class="flex space-x-6">
+                <a href="https://github.com/K1AN-CUTTING" class="text-gray-400 hover:text-purple-400 transition-colors duration-300" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-github text-xl"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/kiancutting" class="text-gray-400 hover:text-purple-400 transition-colors duration-300" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-linkedin text-xl"></i>
+                </a>
+                <!-- <a href="https://twitter.com/" class="text-gray-400 hover:text-purple-400 transition-colors duration-300" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-twitter text-xl"></i>
+                </a> -->
+                <a href="mailto:contact@kiancutting.com" class="text-gray-400 hover:text-purple-400 transition-colors duration-300">
+                    <i class="fas fa-envelope text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+        menuBtn.classList.toggle('active');
+        mobileMenu.classList.toggle('show');
+    });
+
+    // Smooth scrolling for all links
+    document.querySelectorAll('a.smooth-scroll').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            
+            if (menuBtn.classList.contains('active')) {
+                menuBtn.classList.remove('active');
+                mobileMenu.classList.remove('show');
+            }
+
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+
+    // Animate elements when they come into view
+    const fadeElements = document.querySelectorAll('.fade-in');
+    
+    const fadeInObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-fadeIn');
+                fadeInObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    fadeElements.forEach(element => {
+        fadeInObserver.observe(element);
+    });
+
+    // Animate skill bars on scroll
+    const skillBars = document.querySelectorAll('.skill-progress');
+    
+    const skillObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const width = entry.target.style.width;
+                entry.target.style.width = '0';
+                setTimeout(() => {
+                    entry.target.style.width = width;
+                }, 100);
+                skillObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    skillBars.forEach(bar => {
+        skillObserver.observe(bar);
+    });
+
+    document.querySelectorAll('.project-slideshow').forEach(slideshow => {
+      const images = slideshow.querySelectorAll('img');
+      let current = 0;
+
+      setInterval(() => {
+        images[current].classList.remove('opacity-100');
+        images[current].classList.add('opacity-0');
+
+        current = (current + 1) % images.length;
+
+        images[current].classList.remove('opacity-0');
+        images[current].classList.add('opacity-100');
+      }, 7000);
+    });
+</script>
+</body>
+</html>
