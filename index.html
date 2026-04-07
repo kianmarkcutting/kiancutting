@@ -217,25 +217,7 @@
             transition: all 0.5s ease;
         }
 
-        .blur-container:hover .blur-content {
-            filter: blur(0);
-        }
-
-        .blur-container:hover .blur-overlay {
-            opacity: 0;
-            pointer-events: none;
-            backdrop-filter: blur(0);
-        }
-
         /* LinkedIn button animation - Updated with gradient and flip effect */
-        .linkedin-btn-container {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            z-index: 20;
-            transition: all 0.4s ease;
-        }
-
         .linkedin-btn {
             position: relative;
             overflow: hidden;
@@ -245,7 +227,7 @@
             font-weight: 500;
             display: flex;
             align-items: center;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease-out;
             z-index: 1;
         }
 
@@ -256,9 +238,11 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, #0077b5, #00a0dc);
+            background: linear-gradient(90deg, #0077b5 0%, #00a0dc 50%, #0077b5 100%);
+            background-size: 200% 100%;
+            background-position: 0% 50%;
             z-index: -1;
-            transition: all 0.3s ease;
+            transition: background-position 0.25s ease-out;
         }
 
         .linkedin-btn:hover {
@@ -267,12 +251,12 @@
         }
 
         .linkedin-btn:hover::before {
-            background: linear-gradient(90deg, #00a0dc, #0077b5);
+            background-position: 100% 50%;
         }
 
         .linkedin-btn i {
             margin-right: 6px;
-            transition: transform 0.3s ease;
+            transition: transform 0.25s ease-out;
         }
 
         .linkedin-btn:hover i {
@@ -285,16 +269,8 @@
             font-size: 1.25rem;
             font-weight: 500;
             text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .blur-container:not(:hover) .blur-overlay p {
-            opacity: 1;
             transform: translateY(0);
-        }
-
-        .blur-container:hover .blur-overlay p {
-            opacity: 0;
-            transform: translateY(-10px);
+            opacity: 1;
         }
     </style>
 </head>
@@ -422,41 +398,39 @@
 <div class="fade-in">
     <div class="blur-container">
         <div class="blur-content bg-[#333] p-8 rounded-xl">
-            <div class="linkedin-btn-container">
-                <a href="https://www.linkedin.com/in/kian-cutting" target="_blank" rel="noopener noreferrer" class="linkedin-btn">
-                    <i class="fab fa-linkedin-in"></i> View LinkedIn
-                </a>
-            </div>
             <h3 class="text-xl font-semibold mb-6">My <span class="gradient-text">Experience</span></h3>
             <div class="space-y-8">
                 <div>
                     <div class="flex justify-between mb-2">
-                        <h4 class="font-medium">Frontend Developer & UI/UX Lead</h4>
-                        <span class="text-purple-400 text-sm">July 2025 - Present</span>
+                        <h4 class="font-medium">Zorplin Fluxweaver & Echo Lead</h4>
+                        <span class="text-purple-400 text-sm">Rex 2025 - Niv</span>
                     </div>
-                    <p class="text-gray-400 text-sm">Osindra Technologies</p>
-                    <p class="text-gray-400 text-sm mt-2">Leading the development of user-friendly web applications and enhancing user experience through effective UI/UX design.</p>
+                    <p class="text-gray-400 text-sm">Qwendar Labs</p>
+                    <p class="text-gray-400 text-sm mt-2">Tweaking glimmer stacks, shaping frobble paths, and tuning sparkfields for smooth, breezy outcomes.</p>
                 </div>
                 <div>
                     <div class="flex justify-between mb-2">
-                        <h4 class="font-medium">Information Communication Technician</h4>
-                        <span class="text-purple-400 text-sm">Sep 2024 - Present</span>
+                        <h4 class="font-medium">Signal Drift Wrangler</h4>
+                        <span class="text-purple-400 text-sm">Vem 2024 - Ryl</span>
                     </div>
-                    <p class="text-gray-400 text-sm">Wrekin College</p>
-                    <p class="text-gray-400 text-sm mt-2">Expanded on previous role by leading the maintenance of TrilbyTV digital signage and Paxton Net2 site security systems. Continued providing IT support, managing devices and accounts, and ensuring seamless connectivity across campus.</p>
+                    <p class="text-gray-400 text-sm">Brambleworks</p>
+                    <p class="text-gray-400 text-sm mt-2">Orchestrated qubit reeds, aligned shimmer nodes, and kept the humline stable across the grid.</p>
                 </div>
                 <div>
                     <div class="flex justify-between mb-2">
-                        <h4 class="font-medium">IT Technician Apprentice - Level 3</h4>
-                        <span class="text-purple-400 text-sm">Nov 2022 - Sep 2024</span>
+                        <h4 class="font-medium">Apprentice: Cloud Spindle - Tier 3</h4>
+                        <span class="text-purple-400 text-sm">Lun 2022 - Vem 2024</span>
                     </div>
-                    <p class="text-gray-400 text-sm">Wrekin College</p>
-                    <p class="text-gray-400 text-sm mt-2">Installed and maintained IT hardware, software, and networks; provided first-line support; managed user accounts and digital signage; ensured site security; and delivered excellent service while collaborating on team objectives.</p>
+                    <p class="text-gray-400 text-sm">Wispdale Guild</p>
+                    <p class="text-gray-400 text-sm mt-2">Serviced arc rigs, mapped conduit runes, and resolved drift tickets with tidy, consistent handoffs.</p>
                 </div>
             </div>
         </div>
         <div class="blur-overlay">
             <p class="text-white text-lg">View my full experience on LinkedIn</p>
+            <a href="https://www.linkedin.com/in/kian-cutting" target="_blank" rel="noopener noreferrer" class="linkedin-btn mt-2">
+                <i class="fab fa-linkedin-in"></i> View LinkedIn
+            </a>
         </div>
     </div>
 </div>
