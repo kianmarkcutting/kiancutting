@@ -71,8 +71,8 @@
             font-weight: 600;
         }
         .button:hover { background-color: #ffffff0d; border-color: var(--accent); }
-        .primary { background: linear-gradient(110deg,#7232da,#8344e7); border-color: #bda1ff36; box-shadow: 0 6px 30px #7538db24; }
-        .primary:hover { filter: brightness(1.12); }
+        .button.primary { background: #f4f3f5; color: #19181a; border-color: transparent; }
+        .button.primary:hover { background: #fff; transform: translateY(-2px); }
 
         /* The right side of the image stays clear of the intro text. */
         #home { position: relative; isolation: isolate; }
@@ -85,10 +85,10 @@
             .grid { column-gap: 1.7rem; }
             .card .art { aspect-ratio: 1.86; }
         }
-        .location { display: flex; gap: .6rem; align-items: center; color: #d2c2ef; }
+        .location { display: flex; gap: .6rem; align-items: center; color: #cac8cc; }
         .location svg { width: 16px; }
         h1 { font-size: clamp(3.6rem, 6.8vw, 6.2rem); letter-spacing: -.065em; margin: 1.1rem 0 .75rem; }
-        h1 span { color: var(--accent); background: linear-gradient(110deg,#caa8ff,#9456ff); background-clip: text; -webkit-text-fill-color: transparent; }
+        h1 span { color: var(--accent); }
         .role { font-weight: 550; font-size: clamp(1.15rem, 2.1vw, 1.75rem); color: #e0dde5; letter-spacing: -.03em; }
         .summary { font-size: clamp(1rem, 1.25vw, 1.12rem); margin-top: 1.16rem; max-width: 46ch; }
         .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
@@ -97,9 +97,8 @@
         }
         .portrait img {
             width: 100%; height: 100%; object-fit: cover; object-position: center 35%;
-            mask-image: linear-gradient(90deg,transparent 12%,#000 53%,#000 87%,transparent),
-                        linear-gradient(#000 70%, transparent 100%);
-            mask-composite: intersect;
+            filter: grayscale(1) contrast(1.04);
+            mask-image: radial-gradient(ellipse 54% 69% at 57% 42%, black 32%, #000e 52%, transparent 94%);
         }
 
         /* Each project can be read inline even when scripting is off. */
@@ -202,7 +201,7 @@
             nav { order: 3; width: 100%; justify-content: space-between; font-size: .86rem; }
             .portrait { position: relative; inset: auto; margin: 0 -5.5%; aspect-ratio: 1.62; }
             .portrait[hidden] + .intro { margin-top: 0; padding-top: 3rem; }
-            .portrait img { mask-image: linear-gradient(black 52%,transparent 100%); }
+            .portrait img { mask-image: linear-gradient(black 40%,#000c 62%,transparent 100%); }
             .intro { width: 100%; padding: 0 0 3rem; margin-top: -8%; }
             h1 { font-size: clamp(2.7rem, 11.5vw, 4.6rem); }
             .summary { max-width: 54ch; }
@@ -507,11 +506,15 @@
                 </dl>
             </div>
             <div class="experience">
-                <ol aria-hidden="true">
-                    <li>Field Support Technician<small>Current role</small></li>
-                    <li>IT Technician<small>September 2024 – April 2026</small></li>
-                    <li>Apprentice ICT Technician<small>November 2022 – September 2024</small>
-                        <small>Level 3 Information Communications Technician · Distinction</small>
+                <ol aria-hidden="true" inert>
+                    <li>Zorplin Fluxweaver<small>Qwendar Labs · Rex 5025 – Niv</small>
+                        <small>Vellum frobble narquins and glimmer stacks across the humline.</small>
+                    </li>
+                    <li>Signal Drift Wrangler<small>Brambleworks · Vem 5024 – Ryl 5025</small>
+                        <small>Orbled shimmer nodes with plimlock reeds and quindle spools.</small>
+                    </li>
+                    <li>Cloud Spindle Tinkerer<small>Wispdale Guild · Lun 5022 – Vem 5024</small>
+                        <small>Mapped zindle pathways through flimmertide and glintwood.</small>
                     </li>
                 </ol>
                 <div class="linkedin-panel">
