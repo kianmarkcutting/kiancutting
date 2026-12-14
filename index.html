@@ -1,842 +1,621 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kian Cutting</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="icon" href="https://i.ibb.co/1G8wxPrp/K.webp" type="image/png">
-    <meta name="description" content="Kian provides expert IT support and hardware solutions—from custom PC builds to smart home setups and repair services. Practical, tech-driven, and tech-savvy.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kian Cutting | IT Support &amp; Hardware Maintenance</title>
+    <meta name="description" content="I'm Kian, a field support technician in Shropshire. Explore my Android launcher, Raspberry Pi builds, smart home projects and hardware repairs.">
+    <link rel="icon" href="https://i.ibb.co/1G8wxPrp/K.webp" type="image/webp">
     <style>
-        /* Custom CSS for animations and effects */
-        .nav-link::after {
-            content: '';
-            display: block;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, #6d28d9, #8b5cf6);
-            transition: width 0.3s;
+        :root {
+            color-scheme: dark;
+            --bg: #141316;
+            --panel: #1e1d22;
+            --line: #ffffff1a;
+            --muted: #b6b3c0;
+            --accent: #bc9aff;
+            --max: 1200px;
+            scroll-padding-top: 80px;
         }
-        .nav-link:hover::after {
-            width: 100%;
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        body {
+            margin: 0;
+            color: #faf9fc;
+            background: var(--bg);
+            font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
         }
-        .project-card {
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-        .skill-bar {
-            height: 6px;
-            background-color: #333;
-            border-radius: 3px;
-            overflow: hidden;
-        }
-        .skill-progress {
-            height: 100%;
-            background: linear-gradient(90deg, #6d28d9, #8b5cf6);
-            transition: width 1s ease-in-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .fade-in {
-            animation: fadeIn 0.8s ease forwards;
-        }
-        .gradient-text {
-            background: linear-gradient(90deg, #6d28d9, #8b5cf6);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        .gradient-bg {
-            background: linear-gradient(90deg, #6d28d9, #8b5cf6);
-        }
-        .gradient-border {
-            border-image: linear-gradient(90deg, #6d28d9, #8b5cf6) 1;
-        }
-        /* Mobile menu animations */
-        #mobile-menu {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.5s ease-in-out;
-        }
-        
-        #mobile-menu.show {
-            max-height: 500px;
-        }
-        
-        .menu-item {
-            opacity: 0;
-            transform: translateY(-10px);
-            transition: opacity 0.3s ease, transform 0.3s ease;
-        }
-        
-        #mobile-menu.show .menu-item {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        
-        #mobile-menu.show .menu-item:nth-child(1) {
-            transition-delay: 0.1s;
-        }
-        
-        #mobile-menu.show .menu-item:nth-child(2) {
-            transition-delay: 0.2s;
-        }
-        
-        #mobile-menu.show .menu-item:nth-child(3) {
-            transition-delay: 0.3s;
-        }
-        
-        #mobile-menu.show .menu-item:nth-child(4) {
-            transition-delay: 0.4s;
-        }
-        
-        /* Hamburger icon animation */
-        #menu-btn i {
-            transition: transform 0.3s ease;
-        }
-        
-        #menu-btn.active i {
-            transform: rotate(90deg);
-        }
-
-        /* View My Work button animation */
-        .view-work-btn {
-            position: relative;
-            overflow: hidden;
-            transition: all 0.4s ease;
-            z-index: 1;
-        }
-
-        .view-work-btn::before {
-            content: '';
-            position: absolute;
+        a { color: inherit; text-decoration: none; }
+        button { background: none; padding: 0; border: 0; color: inherit; font: inherit; cursor: pointer; }
+        :focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+        h1, h2, h3, p, dl, dd { margin: 0; }
+        h1, h2, h3 { line-height: 1.14; letter-spacing: -.04em; }
+        h2 { font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 650; }
+        h3 { font-size: 1.35rem; letter-spacing: -.025em; }
+        p, dt { color: var(--muted); }
+        svg { display: block; }
+        .wrap { width: min(var(--max), 90%); margin-inline: auto; }
+        .row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+        .accent { color: var(--accent); }
+        .label { font-size: .73rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
+        .section { padding-block: clamp(3.2rem, 6vw, 5.5rem); border-top: 1px solid var(--line); }
+        .link { color: var(--accent); font-weight: 550; }
+        .link:hover { text-decoration: underline; text-underline-offset: 5px; }
+        header {
+            position: sticky;
             top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, #8b5cf6, #6d28d9);
-            z-index: -1;
-            transition: all 0.4s ease;
-            opacity: 1;
+            z-index: 5;
+            background: #141316ed;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--line);
         }
-
-        .view-work-btn:hover {
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3);
+        header .wrap { min-height: 74px; }
+        .logo { font-weight: 900; font-size: 1.7rem; font-style: italic; letter-spacing: -.06em; }
+        .logo img { height: 32px; display: block; }
+        nav { display: flex; gap: clamp(1rem, 3vw, 3rem); font-size: .93rem; color: var(--muted); font-weight: 500; }
+        nav a { position: relative; padding-block: 10px; }
+        nav a:hover, nav a[aria-current] { color: white; }
+        nav a[aria-current]::after {
+            content: ""; position: absolute; inset: auto 25% 0; height: 2px; background: var(--accent);
         }
-
-        .view-work-btn:hover::before {
-            background: linear-gradient(90deg, #6d28d9, #8b5cf6);
-        }
-
-        .view-work-btn:active {
-            transform: translateY(-1px) scale(1.02);
-        }
-
-        /* Learn More button animation */
-        .learn-more-btn {
-            position: relative;
-            overflow: hidden;
-            transition: all 0.4s ease;
-            z-index: 1;
-            border: 1px solid #8b5cf6;
-        }
-
-        .learn-more-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, rgba(139, 92, 246, 0.2), rgba(109, 40, 217, 0.2));
-            z-index: -1;
-            transition: all 0.4s ease;
-            opacity: 0;
-        }
-
-        .learn-more-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(139, 92, 246, 0.2);
-            color: #d8b4fe;
-            border-color: #d8b4fe;
-        }
-
-        .learn-more-btn:hover::before {
-            opacity: 1;
-        }
-
-        .learn-more-btn:active {
-            transform: translateY(-1px);
-        }
-
-        /* Smooth scrolling for the whole document */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* Enhanced Blur effect - More intense */
-        .blur-container {
-            position: relative;
-            overflow: hidden;
-            border-radius: 0.75rem;
-        }
-
-        .blur-content {
-            transition: filter 0.5s ease;
-            filter: blur(8px); /* Increased blur intensity */
-        }
-
-        .blur-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: rgba(26, 26, 26, 0.8); /* Darker overlay for better contrast */
-            backdrop-filter: blur(2px); /* Additional blur for overlay */
-            z-index: 10;
-            transition: all 0.5s ease;
-        }
-
-        /* LinkedIn button animation - Updated with gradient and flip effect */
-        .linkedin-btn {
-            position: relative;
-            overflow: hidden;
-            color: white;
-            padding: 8px 16px;
-            border-radius: 6px;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            transition: all 0.25s ease-out;
-            z-index: 1;
-        }
-
-        .linkedin-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, #0077b5 0%, #00a0dc 50%, #0077b5 100%);
-            background-size: 200% 100%;
-            background-position: 0% 50%;
-            z-index: -1;
-            transition: background-position 0.25s ease-out;
-        }
-
-        .linkedin-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 119, 181, 0.3);
-        }
-
-        .linkedin-btn:hover::before {
-            background-position: 100% 50%;
-        }
-
-        .linkedin-btn i {
-            margin-right: 6px;
-            transition: transform 0.25s ease-out;
-        }
-
-        .linkedin-btn:hover i {
-            transform: scale(1.1);
-        }
-
-        .blur-overlay p {
-            transition: all 0.5s ease;
-            margin-bottom: 16px;
-            font-size: 1.25rem;
-            font-weight: 500;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
-            transform: translateY(0);
-            opacity: 1;
-        }
-
-        /* ── Project Modal ── */
-        #project-modal-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.78);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-        #project-modal-backdrop.open {
-            display: flex;
-        }
-        #project-modal {
-            background: #2a2a2a;
-            border-radius: 16px;
-            max-width: 560px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
-            border: 1px solid rgba(139,92,246,0.25);
-            position: relative;
-            animation: modalPop 0.25s ease;
-        }
-        @keyframes modalPop {
-            from { opacity: 0; transform: scale(0.94) translateY(12px); }
-            to   { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        #project-modal .modal-img {
-            width: 100%;
-            height: 230px;
-            object-fit: cover;
-            border-radius: 14px 14px 0 0;
-            display: block;
-        }
-        #project-modal .modal-body { padding: 24px; }
-        #project-modal .modal-title {
-            font-size: 1.4rem;
-            font-weight: 600;
-            color: #f3f4f6;
-            margin: 0 0 12px;
-        }
-        #project-modal .modal-tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
-        #project-modal .modal-tag {
-            font-size: 11px;
-            background: rgba(109,40,217,0.35);
-            color: #c4b5fd;
-            padding: 4px 10px;
-            border-radius: 6px;
-        }
-        #project-modal .modal-desc {
-            font-size: 14px;
-            color: #9ca3af;
-            line-height: 1.75;
-            margin: 0 0 24px;
-        }
-        #project-modal .modal-close-btn {
-            background: none;
-            border: 1px solid #6d28d9;
-            color: #a78bfa;
-            padding: 8px 20px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 14px;
-            transition: background 0.2s;
-        }
-        #project-modal .modal-close-btn:hover {
-            background: rgba(109,40,217,0.2);
-        }
-        .modal-x-btn {
-            position: absolute;
-            top: 12px; right: 14px;
-            background: rgba(0,0,0,0.45);
-            border: none;
-            color: #d1d5db;
-            width: 30px; height: 30px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 10;
-            transition: background 0.2s;
-        }
-        .modal-x-btn:hover { background: rgba(0,0,0,0.65); }
-
-        /* View Project link styled as button-link */
-        .view-project-btn {
-            background: none;
-            border: none;
-            padding: 0;
-            cursor: pointer;
-            color: #a78bfa;
-            font-weight: 500;
-            font-size: 1rem;
+        .button {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            transition: color 0.2s;
-            font-family: inherit;
+            justify-content: center;
+            padding: .77rem 1.32rem;
+            gap: .75rem;
+            border: 1px solid #ffffff36;
+            border-radius: 12px;
+            font-size: .94rem;
+            font-weight: 600;
         }
-        .view-project-btn:hover { color: #c4b5fd; }
+        .button:hover { background-color: #ffffff0d; border-color: var(--accent); }
+        .primary { background: linear-gradient(110deg,#7232da,#8344e7); border-color: #bda1ff36; box-shadow: 0 6px 30px #7538db24; }
+        .primary:hover { filter: brightness(1.12); }
+        header .button { padding: .54rem 1.1rem; border-radius: 30px; font-size: .89rem; }
 
-        /* Homepage introduction */
-        .home-layout {
-            position: relative;
-            isolation: isolate;
-            padding-top: 4rem;
+        /* The right side of the image stays clear of the intro text. */
+        #home { position: relative; isolation: isolate; }
+        .intro { padding-block: clamp(5rem, 8vw, 8rem); width: 55%; }
+        .location { display: flex; gap: .6rem; align-items: center; color: #d2c2ef; }
+        .location svg { width: 16px; }
+        h1 { font-size: clamp(3.6rem, 6.8vw, 6.2rem); letter-spacing: -.065em; margin: 1.1rem 0 .75rem; }
+        h1 span { color: var(--accent); background: linear-gradient(110deg,#caa8ff,#9456ff); background-clip: text; -webkit-text-fill-color: transparent; }
+        .role { font-weight: 550; font-size: clamp(1.15rem, 2.1vw, 1.75rem); color: #e0dde5; letter-spacing: -.03em; }
+        .summary { font-size: clamp(1rem, 1.25vw, 1.12rem); margin-top: 1.16rem; max-width: 46ch; }
+        .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+        .portrait {
+            background: radial-gradient(ellipse, #482679, transparent 69%);
+            position: absolute; z-index: -1; inset: 0 0 0 40%;
         }
-        .home-copy { padding-top: 3.5rem; }
-        .home-copy h1 {
-            font-size: clamp(2.6rem, 6vw, 5rem);
-            line-height: 1.08;
+        .portrait img {
+            width: 100%; height: 100%; object-fit: cover; object-position: center 35%;
+            mask-image: linear-gradient(90deg,transparent 12%,#000 53%,#000 87%,transparent),
+                        linear-gradient(#000 70%, transparent 100%);
+            mask-composite: intersect;
         }
-        .home-photo {
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            margin-top: 1.5rem;
-            object-fit: cover;
-            object-position: center 35%;
-            mask-image: linear-gradient(transparent, black 16%, black 75%, transparent);
+        .portrait svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+
+        /* Each project can be read inline even when scripting is off. */
+        .heading { flex-wrap: wrap; margin-bottom: 2rem; }
+        .filters { display: flex; gap: 4px; flex-wrap: wrap; }
+        .filters button { border-radius: 30px; padding: .55rem .98rem; color: var(--muted); font-size: .87rem; }
+        .filters button:hover { color: white; }
+        .filters [aria-pressed=true] { background: #ab7aff24; color: #d5baff; box-shadow: inset 0 0 0 1px #ba94ff36; }
+        .grid { display: grid; gap: 1.4rem; grid-template-columns: repeat(3,minmax(0,1fr)); }
+        .card {
+            display: flex; flex-direction: column; border-radius: 21px; background: var(--panel);
+            border: 1px solid var(--line); overflow: hidden; position: relative;
         }
-        @media (min-width: 768px) {
-            .home-copy {
-                width: 52%;
-                padding-block: clamp(5rem, 9vw, 9rem);
-            }
-            .home-photo {
-                position: absolute;
-                top: 4rem;
-                right: 0;
-                z-index: -1;
-                width: 61%;
-                height: calc(100% - 4rem);
-                margin: 0;
-                mask-image: linear-gradient(to right, transparent 4%, black 45%, black 91%, transparent),
-                            linear-gradient(black 72%, transparent);
-                mask-composite: intersect;
-            }
+        .card:hover, .card:focus-within { border-color: #ba94ff88; }
+        .art { position: relative; aspect-ratio: 12 / 7; overflow: hidden; background: radial-gradient(ellipse at 55% 72%, var(--light), var(--shade) 82%); }
+        .art:empty { aspect-ratio: 12 / 3; background: linear-gradient(125deg,var(--shade),var(--light)); }
+        .art > * { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .art svg { filter: drop-shadow(0 14px 11px #0006); }
+        .art img + img { position: absolute; inset: 0; opacity: 0; }
+        .card-body { padding: 1.35rem; flex: 1; display: flex; flex-direction: column; }
+        .meta { color: var(--accent); font-size: .8rem; font-weight: 550; margin-bottom: .72rem; }
+        .meta span { color: var(--muted); }
+        .card p { font-size: .95rem; margin-block: .65rem 1.4rem; }
+        .card button { margin-top: auto; font-weight: 550; font-size: .9rem; text-align: left; width: 100%; }
+        .card button::after { content: ""; position: absolute; inset: 0; }
+        .card button span { font-size: 1.25rem; color: var(--accent); }
+        .card button:focus-visible { outline-offset: 1px; }
+        .details p { margin: 1rem 0; }
+        .tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.6rem; }
+        .tags span { padding: .3rem .75rem; border-radius: 20px; background: #a483f219; color: #d8c1ff; font-size: .8rem; }
+        dialog {
+            border: 1px solid #ffffff22; border-radius: 23px; background: var(--panel); color: white;
+            max-width: min(92vw, 590px); width: 100%; padding: 0; max-height: 88dvh; overscroll-behavior: contain;
         }
-        @media (prefers-reduced-motion: reduce) {
-            .home-copy.fade-in { animation: none; }
+        dialog::backdrop { background: #060507c9; backdrop-filter: blur(8px); }
+        body:has(dialog[open]) { overflow: hidden; }
+        dialog .content { padding: clamp(1.25rem, 4vw, 2rem); }
+        dialog h2 { font-size: 2rem; }
+        dialog form { position: sticky; top: 0; height: 0; z-index: 1; }
+        dialog button {
+            position: absolute; right: 12px; top: 12px; width: 42px; height: 42px;
+            border-radius: 50%; background: #101014dd; border: 1px solid #ffffff44;
+            font-size: 1.6rem; line-height: 1;
+        }
+        .about { display: grid; grid-template-columns: 1.15fr 1fr; gap: 8%; align-items: start; }
+        .about p { margin-top: 1.2rem; }
+        .about dl { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.7rem; }
+        dt { font-size: .82rem; }
+        .experience { padding: clamp(1.4rem, 3vw, 2.5rem); background: var(--panel); border-radius: 24px; }
+        .experience ol { list-style: none; padding: 0; margin: 1.6rem 0; }
+        .experience li { padding: 0 0 1.3rem 1.5rem; position: relative; border-left: 1px solid #b599ed55; }
+        .experience li:last-child { padding-bottom: 0; border-color: transparent; }
+        .experience li::before { content: ""; width: 9px; height: 9px; position: absolute; left: -5px; top: 8px; background: var(--accent); border-radius: 50%; }
+        .experience small { display: block; color: var(--muted); }
+        #skills .grid { margin-top: 2.5rem; gap: 3rem; }
+        #skills h3 { margin-bottom: 1.35rem; }
+        #skills p { font-size: .93rem; color: #e3dfeb; }
+        #skills small { display: block; color: var(--muted); margin-top: -.75rem; }
+        .track { height: 5px; margin: .45rem 0 1.3rem; border-radius: 8px; background: #333039; overflow: hidden; }
+        .track div { height: 100%; background: linear-gradient(90deg,#7137d3,#b68aff); }
+        footer { border-top: 1px solid var(--line); padding-block: 2.6rem; font-size: .92rem; color: var(--muted); }
+        footer .row { flex-wrap: wrap; }
+        footer a:hover { color: white; }
+        @media (max-width: 980px) {
+            .grid, #skills .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+            .about { gap: 4%; }
+            .intro { width: 60%; }
+            .portrait { left: 46%; }
+        }
+        @media (max-width: 740px) {
+            :root { scroll-padding-top: 110px; }
+            header .wrap { flex-wrap: wrap; padding-top: 10px; gap: 0; }
+            .logo img { height: 25px; }
+            nav { order: 3; width: 100%; justify-content: space-between; font-size: .86rem; }
+            header .button { padding: .4rem .87rem; }
+            .portrait { position: relative; inset: auto; margin: 0 -5.5%; aspect-ratio: 1.62; }
+            .portrait img { mask-image: linear-gradient(black 52%,transparent 100%); }
+            .intro { width: 100%; padding: 0 0 3rem; margin-top: -8%; }
+            h1 { font-size: clamp(2.7rem, 11.5vw, 4.6rem); }
+            .summary { max-width: 54ch; }
+            .button { padding: .72rem 1rem; }
+            .about { display: grid; grid-template-columns: 1fr; gap: 2.3rem; }
+            .filters { gap: 2px; }
+            .filters button { font-size: .81rem; padding: .55rem .65rem; }
+        }
+        @media (max-width: 630px) {
+            .grid, #skills .grid { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            html { scroll-behavior: smooth; }
+            .card, .button, .art > * { transition: transform .3s, border-color .3s, opacity .5s; }
+            .card:hover { transform: translateY(-4px); }
+            .card:hover .art > * { transform: scale(1.04); }
+            .art img + img { animation: alternate-shot 12s infinite; }
+            @keyframes alternate-shot { 0%,40%,100% { opacity: 0; } 50%,90% { opacity: 1; } }
         }
     </style>
 </head>
-<body class="bg-[#212121] text-gray-200 font-sans">
-    <!-- Navigation -->
-    <nav class="fixed w-full bg-[#212121] bg-opacity-90 backdrop-blur-sm z-50 shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
-                <div class="flex items-center">
-                    <a href="#home" class="flex items-center smooth-scroll">
-                        <img src="https://i.ibb.co/YBfhgZ9T/KIAN.webp" alt="K1AN Logo" class="h-8">
-                    </a>
-                </div>
-                <div class="hidden md:flex items-center space-x-8">
-                    <a href="#home" class="nav-link px-3 py-2 text-sm font-medium hover:text-purple-300 smooth-scroll">Home</a>
-                    <a href="#about" class="nav-link px-3 py-2 text-sm font-medium hover:text-purple-300 smooth-scroll">About</a>
-                    <a href="#skills" class="nav-link px-3 py-2 text-sm font-medium hover:text-purple-300 smooth-scroll">Skills</a>
-                    <a href="#projects" class="nav-link px-3 py-2 text-sm font-medium hover:text-purple-300 smooth-scroll">Projects</a>
-                </div>
-                <div class="md:hidden flex items-center">
-                    <button id="menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
-                        <i class="fas fa-bars text-xl"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-        <!-- Mobile menu -->
-        <div id="mobile-menu" class="md:hidden bg-[#2a2a2a]">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800 menu-item smooth-scroll">Home</a>
-                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800 menu-item smooth-scroll">About</a>
-                <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800 menu-item smooth-scroll">Skills</a>
-                <a href="#projects" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-800 menu-item smooth-scroll">Projects</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Home -->
-    <section id="home" class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-        <div class="home-layout">
-            <div class="home-copy fade-in">
-                <h1 class="font-bold tracking-tight">Hi, I'm <span class="gradient-text">KIAN</span></h1>
-                <h2 class="mt-4 text-xl md:text-2xl font-medium text-gray-200">IT Support &amp; Hardware Maintenance</h2>
-                <p class="mt-5 max-w-lg leading-7 text-gray-400">I design practical, tech-driven solutions that merge hands-on hardware knowledge with creative digital design—whether it's building custom PCs, crafting smart home setups, or performing hardware repair.</p>
-                <div class="mt-8 flex flex-wrap gap-3">
-                    <a href="#projects" class="view-work-btn text-white px-5 py-3 rounded-lg font-medium transition duration-300 smooth-scroll">View My Work</a>
-                    <a href="#about" class="learn-more-btn border border-purple-600 text-purple-400 px-5 py-3 rounded-lg font-medium transition duration-300 smooth-scroll">Learn More</a>
-                </div>
-            </div>
-            <img class="home-photo" src="https://i.ibb.co/7ty4gZKY/1.webp"
-                 alt="" fetchpriority="high" onerror="this.hidden = true">
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-[#2a2a2a] rounded-xl my-12">
-        <div class="text-center mb-16">
-            <h2 class="text-3xl md:text-4xl font-bold mb-4">About <span class="gradient-text">Me</span></h2>
-            <div class="w-20 h-1 gradient-bg mx-auto"></div>
-        </div>
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div class="fade-in">
-                <h3 class="text-2xl font-semibold mb-6">Who am I?</h3>
-                <p class="text-gray-400 mb-6">
-                    I'm an IT technician and creative tech enthusiast with a passion for both hardware and software. In my current IT support role, I manage systems, troubleshoot issues, and ensure technical operations run smoothly.
-                </p>
-                <p class="text-gray-400 mb-6">
-                    Beyond traditional support, I enjoy designing user interfaces and building custom PCs. I love tinkering with technology—creating and designing smart home solutions, expanding on existing ideas, and bringing innovative concepts to life. Building custom PCs keeps me hands-on with hardware, helping me continuously sharpen my technical knowledge while blending creativity with practical skills. My work bridges hands-on tech expertise with creative digital innovation.
-                </p>
-                <p class="text-gray-400 mb-8">
-                    When I'm not coding, I'm probably experimenting with generative art, exploring new music, pushing myself at the gym, or getting lost in the latest horror movies.
-                </p>
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="flex items-center">
-                        <i class="fas fa-calendar-alt gradient-text mr-3"></i>
-                        <div>
-                            <p class="text-gray-400 text-sm">Age</p>
-                            <p class="font-medium">21</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center">
-                        <i class="fas fa-map-marker-alt gradient-text mr-3"></i>
-                        <div>
-                            <p class="text-gray-400 text-sm">Location</p>
-                            <p class="font-medium">Shropshire</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center">
-                        <i class="fas fa-envelope gradient-text mr-3"></i>
-                        <div>
-                            <p class="text-gray-400 text-sm">Email</p>
-                            <p class="font-medium">contact@kiancutting.com</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center">
-                        <i class="fas fa-laptop-code gradient-text mr-3"></i>
-                        <div>
-                            <p class="text-gray-400 text-sm">Focus</p>
-            <p class="font-medium">IT Support & Hardware Maintenance</p>
-        </div>
-    </div>
-</div>
-</div>
-<div class="fade-in">
-    <div class="blur-container">
-        <div class="blur-content bg-[#333] p-8 rounded-xl">
-            <h3 class="text-xl font-semibold mb-6">My <span class="gradient-text">Experience</span></h3>
-            <div class="space-y-8">
-                <div>
-                    <div class="flex justify-between mb-2">
-                        <h4 class="font-medium">Zorplin Fluxweaver & Echo Lead</h4>
-                        <span class="text-purple-400 text-sm">Rex 2025 - Niv</span>
-                    </div>
-                    <p class="text-gray-400 text-sm">Qwendar Labs</p>
-                    <p class="text-gray-400 text-sm mt-2">Tweaking glimmer stacks, shaping frobble paths, and tuning sparkfields for smooth, breezy outcomes.</p>
-                </div>
-                <div>
-                    <div class="flex justify-between mb-2">
-                        <h4 class="font-medium">Signal Drift Wrangler</h4>
-                        <span class="text-purple-400 text-sm">Vem 2024 - Ryl</span>
-                    </div>
-                    <p class="text-gray-400 text-sm">Brambleworks</p>
-                    <p class="text-gray-400 text-sm mt-2">Orchestrated qubit reeds, aligned shimmer nodes, and kept the humline stable across the grid.</p>
-                </div>
-                <div>
-                    <div class="flex justify-between mb-2">
-                        <h4 class="font-medium">Apprentice: Cloud Spindle - Tier 3</h4>
-                        <span class="text-purple-400 text-sm">Lun 2022 - Vem 2024</span>
-                    </div>
-                    <p class="text-gray-400 text-sm">Wispdale Guild</p>
-                    <p class="text-gray-400 text-sm mt-2">Serviced arc rigs, mapped conduit runes, and resolved drift tickets with tidy, consistent handoffs.</p>
-                </div>
-            </div>
-        </div>
-        <div class="blur-overlay">
-            <p class="text-white text-lg">View my full experience on LinkedIn</p>
-            <a href="https://www.linkedin.com/in/kian-cutting" target="_blank" rel="noopener noreferrer" class="linkedin-btn mt-2">
-                <i class="fab fa-linkedin-in"></i> View LinkedIn
+<body>
+    <header>
+        <div class="wrap row">
+            <a class="logo" href="#home" aria-label="Kian Cutting home">
+                <img src="https://i.ibb.co/YBfhgZ9T/KIAN.webp" alt="KIAN" onerror="this.replaceWith('KIAN')">
             </a>
+            <nav aria-label="Main">
+                <a href="#home" aria-current="location">Home</a>
+                <a href="#projects">Projects</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+            </nav>
+            <a class="button" href="mailto:contact@kiancutting.com">Get in touch <span aria-hidden="true">↗</span></a>
         </div>
-    </div>
-</div>
-</div>
-</section>
-
-  <!-- Skills Section -->
-    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div class="text-center mb-16">
-            <h2 class="text-3xl md:text-4xl font-bold mb-4">My <span class="gradient-text">Skills</span></h2>
-            <div class="w-20 h-1 gradient-bg mx-auto"></div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 fade-in">
+    </header>
+    <main class="wrap">
+        <section id="home" aria-labelledby="intro-title">
+            <div class="portrait" aria-hidden="true">
+                <svg viewBox="0 0 600 450" fill="none" stroke="#b089ff" stroke-width=".8" opacity=".4">
+                    <defs><path id="wave" d="M40 260 Q155 45 315 214 T574 145"/></defs>
+                    <use href="#wave" transform="translate(0 -45) rotate(-16 300 225)"/>
+                    <use href="#wave" transform="translate(0 -40) rotate(-15 300 225)"/>
+                    <use href="#wave" transform="translate(0 -35) rotate(-14 300 225)"/>
+                    <use href="#wave" transform="translate(0 -30) rotate(-13 300 225)"/>
+                    <use href="#wave" transform="translate(0 -25) rotate(-12 300 225)"/>
+                    <use href="#wave" transform="translate(0 -20) rotate(-11 300 225)"/>
+                    <use href="#wave" transform="translate(0 -15) rotate(-10 300 225)"/>
+                    <use href="#wave" transform="translate(0 -10) rotate(-9 300 225)"/>
+                    <use href="#wave" transform="translate(0 -5) rotate(-8 300 225)"/>
+                    <use href="#wave" transform="translate(0 0) rotate(-7 300 225)"/>
+                    <use href="#wave" transform="translate(0 5) rotate(-6 300 225)"/>
+                    <use href="#wave" transform="translate(0 10) rotate(-5 300 225)"/>
+                    <use href="#wave" transform="translate(0 15) rotate(-4 300 225)"/>
+                    <use href="#wave" transform="translate(0 20) rotate(-3 300 225)"/>
+                    <use href="#wave" transform="translate(0 25) rotate(-2 300 225)"/>
+                    <use href="#wave" transform="translate(0 30) rotate(-1 300 225)"/>
+                    <use href="#wave" transform="translate(0 35) rotate(0 300 225)"/>
+                    <use href="#wave" transform="translate(0 40) rotate(1 300 225)"/>
+                    <use href="#wave" transform="translate(0 45) rotate(2 300 225)"/>
+                    <use href="#wave" transform="translate(0 50) rotate(3 300 225)"/>
+                    <use href="#wave" transform="translate(0 55) rotate(4 300 225)"/>
+                    <use href="#wave" transform="translate(0 60) rotate(5 300 225)"/>
+                    <use href="#wave" transform="translate(0 65) rotate(6 300 225)"/>
+                    <use href="#wave" transform="translate(0 70) rotate(7 300 225)"/>
+                </svg>
+                <img src="https://i.ibb.co/7ty4gZKY/1.webp" alt="" fetchpriority="high" onerror="this.hidden=true">
+            </div>
+            <div class="intro">
+                <p class="location label">
+                    <svg viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                        <path d="M17 9c0 5-8 12-8 12S1 14 1 9a8 8 0 0 1 16 0Z"/><circle cx="9" cy="9" r="3"/>
+                    </svg>
+                    Shropshire, UK
+                </p>
+                <h1 id="intro-title">Hi, I'm <span>KIAN</span></h1>
+                <p class="role">IT Support &amp; Hardware Maintenance</p>
+                <p class="summary">I'm Kian Cutting, a field support technician. After work you’ll usually find me building a PC, tinkering with my smart home or redesigning the dashboard in my mum’s Fiat 500.</p>
+                <div class="actions">
+                    <a class="button primary" href="#projects">View My Work <span aria-hidden="true">↓</span></a>
+                    <a class="button" href="#about">Learn More</a>
+                </div>
+            </div>
+        </section>
+        <section id="projects" class="section" aria-labelledby="projects-heading">
+            <div class="row heading">
+                <h2 id="projects-heading">My <span class="accent">Projects</span></h2>
+                <div class="filters" role="group" aria-label="Filter projects" hidden>
+                    <button type="button" aria-pressed="true">All</button>
+                    <button type="button" aria-pressed="false">Software</button>
+                    <button type="button" aria-pressed="false">Hardware</button>
+                    <button type="button" aria-pressed="false">Infrastructure</button>
+                </div>
+            </div>
+            <div class="grid" id="gallery">
+                <article class="card" data-category="Software">
+                    <div class="art" aria-hidden="true" style="--light:#863338; --shade:#260f18">
+                        <svg viewBox="0 0 480 280" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                              <linearGradient id="red" x2=".85" y2="1"><stop stop-color="#2a0f1e"/><stop offset=".5" stop-color="#8b2028"/><stop offset="1" stop-color="#1c111b"/></linearGradient>
+                              <linearGradient id="flare" x2=".8" y2=".1"><stop stop-color="#450819"/><stop offset=".7" stop-color="#ef4439"/><stop offset="1" stop-color="#f05c45"/></linearGradient></defs>
+                              <g transform="rotate(-4 240 140)">
+                              <rect x="62" y="34" width="356" height="212" rx="17" fill="#070709" stroke="#746265" stroke-width="2"/>
+                              <rect x="74" y="46" width="332" height="188" rx="9" fill="url(#red)"/>
+                              <path d="M74 170C160 192 193 90 259 118S346 150 406 78V209H74Z" fill="url(#flare)"/>
+                              <path d="M74 176C195 189 177 87 270 128S354 132 406 86V224Q406 234 396 234H84Q74 234 74 224Z" fill="url(#red)"/>
+                              <text x="92" y="70" font-weight="800" font-style="italic" font-size="12">FIAT 500</text>
+                              <path d="M368 62q8-7 16 0m-13 3q5-4 10 0m-7 3h4" stroke="white" fill="none" stroke-width="2"/>
+                              <text x="90" y="133" font-size="44" font-weight="600" letter-spacing="-2">09:41</text>
+                              <text x="93" y="153" font-size="11">Monday, 14 December</text>
+                              <rect x="230" y="84" width="158" height="80" rx="13" fill="#20121ecf" stroke="#ffffff33"/>
+                              <rect x="243" y="97" width="36" height="34" rx="5" fill="url(#flare)"/>
+                              <path d="M247 122l8-10 7 4 7-8 7 14" fill="#561122"/>
+                              <text x="289" y="110" font-size="11" font-weight="700">FM Radio</text><text x="289" y="125" font-size="10" fill="#e6cace">Now playing</text>
+                              <path d="M272 146l9-6v12zm34-6h3v12h-3zm6 0h3v12h-3zm37 6-9-6v12z"/>
+                              <rect x="97" y="179" width="286" height="44" rx="17" fill="#120e17b8" stroke="#ffffff33"/>
+                              <rect x="113" y="187" width="28" height="28" rx="8" fill="#fc415b"/><rect x="169" y="187" width="28" height="28" rx="8" fill="#32be72"/><rect x="225" y="187" width="28" height="28" rx="8" fill="#397fff"/><rect x="281" y="187" width="28" height="28" rx="8" fill="#827a99"/><rect x="337" y="187" width="28" height="28" rx="8" fill="#a04ec9"/>
+                              <path d="M126 206v-11l8-2v11m42 3 7-13 7 13-7-3zM233 204v-5l3-4h6l3 4v5zM234 200h10" fill="none" stroke="white" stroke-width="2"/>
+                              <circle cx="123" cy="206" r="3"/><circle cx="131" cy="204" r="3"/><circle cx="295" cy="201" r="6" fill="none" stroke="white" stroke-width="3"/>
+                              <path d="M345 195h5v5h-5zm7 0h5v5h-5zm0 7h5v5h-5zm-7 0h5v5h-5z"/></g>
+                        </svg>
+                    </div>
+                    <div class="card-body">
+                        <div class="row meta">Software <span>In development</span></div>
+                        <h3>KIAN DRIVE</h3>
+                        <p>A custom Android home screen for my mum’s Fiat 500.</p>
+                        <button type="button" aria-haspopup="dialog" aria-label="View project – KIAN DRIVE" class="row" hidden>View Project <span aria-hidden="true">↗</span></button>
+                        <div class="details">
+                            <p>I wanted the screen to feel like it belonged in the car. On a 1024 × 600 display, every button competes for space. I grouped the music controls, radio presets and CarPlay shortcut so the things we use most are easy to find.</p>
+                            <p>I’m refining the transition between the home screen and control centre, and testing how quickly the launcher starts on the head unit.</p>
+                            <div class="tags"><span>Android</span><span>UI design</span><span>CarPlay</span><span>FM radio</span></div>
+                        </div>
+                    </div>
+                </article>
+                <article class="card" data-category="Hardware">
+                    <div class="art" aria-hidden="true" style="--light:#71638f; --shade:#262339">
+                        <svg viewBox="0 0 480 280" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+                            <defs><linearGradient id="lid" x2=".7" y2="1"><stop stop-color="#8888a0"/><stop offset="1" stop-color="#363643"/></linearGradient>
+                              <linearGradient id="jack"><stop stop-color="#aaa5b2"/><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#6a6974"/></linearGradient></defs>
+                              <g transform="translate(5 5)">
+                              <path d="M65 103L261 38 396 100 200 175Z" stroke="#9694ac" stroke-width="6" stroke-linejoin="round" fill="url(#lid)"/>
+                              <path d="M62 103L200 170V239L62 171Z" fill="#272735"/><path d="M200 170L399 99V168L200 239Z" fill="#15151f"/>
+                              <g transform="matrix(1 -.34 .96 .46 97 104)" fill="#151520"><rect x="0" width="6" height="91" rx="3"/><rect x="12" width="6" height="91" rx="3"/><rect x="24" width="6" height="91" rx="3"/><rect x="36" width="6" height="91" rx="3"/><rect x="48" width="6" height="91" rx="3"/><rect x="60" width="6" height="91" rx="3"/><rect x="72" width="6" height="91" rx="3"/><rect x="84" width="6" height="91" rx="3"/><rect x="96" width="6" height="91" rx="3"/><rect x="108" width="6" height="91" rx="3"/><rect x="120" width="6" height="91" rx="3"/><rect x="132" width="6" height="91" rx="3"/><rect x="144" width="6" height="91" rx="3"/></g>
+                              <g transform="matrix(1 .49 0 1 82 125)" fill="#10101b"><rect x="0" width="5" height="36" rx="2"/><rect x="10" width="5" height="36" rx="2"/><rect x="20" width="5" height="36" rx="2"/><rect x="30" width="5" height="36" rx="2"/><rect x="40" width="5" height="36" rx="2"/><rect x="50" width="5" height="36" rx="2"/><rect x="60" width="5" height="36" rx="2"/><rect x="70" width="5" height="36" rx="2"/><rect x="80" width="5" height="36" rx="2"/><rect x="90" width="5" height="36" rx="2"/></g>
+                              <g transform="matrix(1 -.36 0 1 212 180)"><rect x="4" y="4" width="48" height="37" rx="3" fill="url(#jack)"/>
+                              <path d="M9 9h38v20H36v6H20v-6H9Z" fill="#07070c"/><path d="M13 12h29" stroke="#ffcd73" stroke-dasharray="2 2" stroke-width="5"/>
+                              <circle cx="75" cy="23" r="3" fill="#7bffc6"/><circle cx="85" cy="23" r="3" fill="#b9fb6c"/>
+                              <circle cx="135" cy="21" r="20" fill="url(#jack)"/><path d="M135 3l36 27v36l-36-27z" fill="url(#jack)"/>
+                              <circle cx="171" cy="48" r="19" stroke="#bbb" fill="url(#jack)"/><circle cx="171" cy="48" r="13" fill="#353543"/><circle cx="171" cy="48" r="5" fill="#dbd8cf"/></g></g>
+                        </svg>
+                    </div>
+                    <div class="card-body">
+                        <div class="row meta">Hardware <span>In development</span></div>
+                        <h3>Freeview Receiver</h3>
+                        <p>A Raspberry Pi that brings live TV and radio from one aerial onto my home network.</p>
+                        <button type="button" aria-haspopup="dialog" aria-label="View project – Freeview Receiver" class="row" hidden>View Project <span aria-hidden="true">↗</span></button>
+                        <div class="details">
+                            <p>I paired a Raspberry Pi 3B with a TV HAT to stream Freeview around the house. I split TV and radio into separate playlists so I can open either one in a compatible player.</p>
+                            <p>The enclosure has been a project of its own. I print just the outline to check the aerial socket, Ethernet port and slide-in rails before committing to a full case.</p>
+                            <div class="tags"><span>Raspberry Pi</span><span>DVB-T2</span><span>IPTV</span><span>3D printing</span></div>
+                        </div>
+                    </div>
+                </article>
+                <article class="card" data-category="Hardware">
+                    <div class="art" aria-hidden="true" style="--light:#27606a; --shade:#0c2028">
+                        <svg viewBox="0 0 480 280" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+                            <g transform="rotate(-5 240 140)">
+                              <path d="M0 124h480" stroke="#0a0c0e" stroke-width="15"/><path d="M0 146h480" stroke="#b43534" stroke-width="13"/>
+                              <rect x="72" y="51" width="336" height="178" rx="21" fill="#242d32" stroke="#526069" stroke-width="2"/>
+                              <circle cx="92" cy="71" r="5" fill="#06090b" stroke="#354047"/><circle cx="92" cy="209" r="5" fill="#06090b" stroke="#354047"/><circle cx="388" cy="71" r="5" fill="#06090b" stroke="#354047"/><circle cx="388" cy="209" r="5" fill="#06090b" stroke="#354047"/>
+                              <rect x="106" y="78" width="218" height="124" rx="10" fill="#040b10" stroke="#11171a" stroke-width="9"/>
+                              <rect x="136" y="102" width="50" height="25" rx="4" stroke="#9bffff" stroke-width="2" fill="none"/><rect x="140" y="106" width="37" height="17" rx="2" fill="#48e6db"/>
+                              <path d="M189 110v9M214 95v90" stroke="#39636a" stroke-width="2"/>
+                              <text x="132" y="171" font-size="32" font-weight="600">86%</text>
+                              <g fill="#6ffcff" font-size="18" font-family="monospace"><text x="234" y="117">12.6 V</text><text x="234" y="146"> 2.8 A</text><text x="234" y="175">35.3 W</text></g>
+                              <circle cx="363" cy="140" r="24" stroke="#546169" stroke-width="2" fill="#171b1f"/><path d="M363 128v12m-6-8a10 10 0 1 0 12 0" stroke="#aff" stroke-width="2" fill="none"/></g>
+                        </svg>
+                    </div>
+                    <div class="card-body">
+                        <div class="row meta">Hardware <span>Concept</span></div>
+                        <h3>Rob’s Power Pack</h3>
+                        <p>A battery display that wakes when power starts flowing.</p>
+                        <button type="button" aria-haspopup="dialog" aria-label="View project – Rob’s Power Pack" class="row" hidden>View Project <span aria-hidden="true">↗</span></button>
+                        <div class="details">
+                            <p>I’m designing a dashboard that shows battery level, voltage and power at a glance. An ESP32 would read the battery management system over a serial connection and keep checking it while the display sleeps.</p>
+                            <p>In the simulation, the screen sleeps after ten seconds without activity. The display fades to black over the final 0.8 seconds. If charging or discharging resumes during the fade, it returns to full brightness.</p>
+                            <div class="tags"><span>ESP32</span><span>JBD BMS</span><span>UART</span><span>Display design</span></div>
+                        </div>
+                    </div>
+                </article>
+                <article class="card" data-category="Software">
+                    <div class="art" aria-hidden="true" style="--light:#534366; --shade:#211a2a"><img src="https://i.ibb.co/Z3d8npg/WEBSITE-MOCK-1-1.webp" alt="" loading="lazy" onerror="this.remove()"><img src="https://i.ibb.co/5hz8zvHM/WEBSITE-MOCK-2-2.webp" alt="" loading="lazy" onerror="this.remove()"></div>
+                    <div class="card-body">
+                        <div class="row meta">Software <span>Built</span></div>
+                        <h3>School Dashboard</h3>
+                        <p>One start page for Google Classroom, Drive, Gmail and school shortcuts.</p>
+                        <button type="button" aria-haspopup="dialog" aria-label="View project – School Dashboard" class="row" hidden>View Project <span aria-hidden="true">↗</span></button>
+                        <div class="details">
+                            <p>At school, staff and students kept opening the same set of tabs. I built a start page that uses Google OAuth to sign people in and brings their classroom activity, files and email together.</p>
+                            <p>I gave frequently used links their own space so everyday tools are just a click away.</p>
+                            <div class="tags"><span>Google OAuth</span><span>Classroom sync</span><span>Drive &amp; Gmail</span><span>Quick links</span><span>UI design</span></div>
+                        </div>
+                    </div>
+                </article>
+                <article class="card" data-category="Infrastructure">
+                    <div class="art" aria-hidden="true" style="--light:#34497f; --shade:#15192a">
+                        <svg viewBox="0 0 480 280" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+                            <g transform="translate(240 43)"><g transform="translate(0 0)"><rect x="-137" width="274" height="55" rx="12" fill="#212738" stroke="#666d83"/>
+                              <rect x="-126" y="8" width="252" height="39" rx="6" fill="#111726"/><circle cx="-106" cy="27" r="4" fill="#73fac9"/>
+                              <path d="M-80 27h88" stroke="#354359" stroke-width="14" stroke-dasharray="3 3"/>
+                              <text x="109" y="31" font-size="13" font-family="monospace" text-anchor="end">Docker</text></g><g transform="translate(0 66)"><rect x="-137" width="274" height="55" rx="12" fill="#212738" stroke="#666d83"/>
+                              <rect x="-126" y="8" width="252" height="39" rx="6" fill="#111726"/><circle cx="-106" cy="27" r="4" fill="#73fac9"/>
+                              <path d="M-80 27h88" stroke="#354359" stroke-width="14" stroke-dasharray="3 3"/>
+                              <text x="109" y="31" font-size="13" font-family="monospace" text-anchor="end">HAOS</text></g><g transform="translate(0 132)"><rect x="-137" width="274" height="55" rx="12" fill="#212738" stroke="#666d83"/>
+                              <rect x="-126" y="8" width="252" height="39" rx="6" fill="#111726"/><circle cx="-106" cy="27" r="4" fill="#73fac9"/>
+                              <path d="M-80 27h88" stroke="#354359" stroke-width="14" stroke-dasharray="3 3"/>
+                              <text x="109" y="31" font-size="13" font-family="monospace" text-anchor="end">Frigate</text></g></g>
+                        </svg>
+                    </div>
+                    <div class="card-body">
+                        <div class="row meta">Infrastructure <span>Ongoing</span></div>
+                        <h3>Home Lab</h3>
+                        <p>A home for my self-hosted services, cameras and smart home experiments.</p>
+                        <button type="button" aria-haspopup="dialog" aria-label="View project – Home Lab" class="row" hidden>View Project <span aria-hidden="true">↗</span></button>
+                        <div class="details">
+                            <p>My home lab gives me a place to learn about networking and virtualisation. I use Docker and Portainer to manage services, with Home Assistant in a virtual machine.</p>
+                            <p>I’ve also been working on camera recording with Frigate and connecting devices across the house. It’s where I try out an idea before making it part of my daily routine.</p>
+                            <div class="tags"><span>Docker</span><span>Home Assistant</span><span>Virtualisation</span><span>Frigate</span></div>
+                        </div>
+                    </div>
+                </article>
+                <article class="card" data-category="Hardware">
+                    <div class="art" aria-hidden="true" style="--light:#895728; --shade:#281c15">
+                        <svg viewBox="0 0 480 280" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="240" cy="140" r="109" fill="#1c1b1b" stroke="#79716b" stroke-width="2"/><circle cx="240" cy="140" r="101" fill="#09090a" stroke="#333" stroke-width="5"/>
+                              <circle cx="240" cy="140" r="89" fill="none" stroke="#442e19" stroke-width="7"/>
+                              <circle cx="240" cy="140" r="89" fill="none" stroke="#ffac53" stroke-width="7" stroke-linecap="round" stroke-dasharray="380 580" transform="rotate(132 240 140)"/>
+                              <g text-anchor="middle"><text x="240" y="110" font-size="15" fill="#ffba7c">Room lights</text><text x="240" y="163" font-size="50" font-weight="600" letter-spacing="-2">68%</text></g>
+                              <circle cx="240" cy="193" r="3"/><circle cx="228" cy="193" r="3" opacity=".4"/><circle cx="252" cy="193" r="3" opacity=".4"/>
+                        </svg>
+                    </div>
+                    <div class="card-body">
+                        <div class="row meta">Hardware <span>Concept</span></div>
+                        <h3>Smart Desk Controller</h3>
+                        <p>One small rotary dial for the lights, cameras and cooling at my desk.</p>
+                        <button type="button" aria-haspopup="dialog" aria-label="View project – Smart Desk Controller" class="row" hidden>View Project <span aria-hidden="true">↗</span></button>
+                        <div class="details">
+                            <p>I want to set a light level by feel, then swipe over to check the doorbell. The design combines a round display with a physical dial that sits almost flush with the desk.</p>
+                            <p>I’m exploring how a motorised encoder could change its resistance with each control. The screen mockups use a ring to show brightness and keep the camera feed clear.</p>
+                            <div class="tags"><span>ESP32</span><span>Smart home</span><span>Interaction design</span></div>
+                        </div>
+                    </div>
+                </article>
+                <article class="card" data-category="Hardware">
+                    <div class="art" aria-hidden="true" style="--light:#534366; --shade:#211a2a"><img src="https://i.ibb.co/wFBR5bTL/MOTHERBOARD.webp" alt="" loading="lazy" onerror="this.remove()"></div>
+                    <div class="card-body">
+                        <div class="row meta">Hardware <span>Ongoing</span></div>
+                        <h3>Custom PC Builder</h3>
+                        <p>Custom PC builds planned around performance, compatibility and budget.</p>
+                        <button type="button" aria-haspopup="dialog" aria-label="View project – Custom PC Builder" class="row" hidden>View Project <span aria-hidden="true">↗</span></button>
+                        <div class="details">
+                            <p>I design and price systems for different needs, from budget gaming PCs to professional workstations. I check compatibility before ordering and make sure everything fits inside the chosen case.</p>
+                            <p>I balance cooling, performance and value, leaving room for future upgrades where the budget allows.</p>
+                            <div class="tags"><span>Hardware</span><span>Design</span><span>Optimisation</span></div>
+                        </div>
+                    </div>
+                </article>
+                <article class="card" data-category="Software">
+                    <div class="art" aria-hidden="true" style="--light:#4e4392; --shade:#1c193b">
+                        <svg viewBox="0 0 480 280" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+                            <g transform="translate(60 43)"><rect width="360" height="194" rx="12" stroke="#596588" fill="#101526"/><path d="M1 39H359" stroke="#394269"/>
+                              <text x="18" y="25" font-size="13">PowerShell</text><g font-family="monospace" font-size="15"><text x="20" y="76"><tspan fill="#a98bff">PS &gt; </tspan> .\Setup.ps1</text>
+                              <text x="20" y="112" fill="#a5b7d6">Installing applications</text><path d="M20 139h280" stroke="#333d52" stroke-width="8"/><path d="M20 139h218" stroke="#85aaff" stroke-width="8"/>
+                              <text x="310" y="144">78%</text></g></g>
+                        </svg>
+                    </div>
+                    <div class="card-body">
+                        <div class="row meta">Software <span>Built</span></div>
+                        <h3>PowerShell Utilities</h3>
+                        <p>Small scripts for the repetitive parts of setting up Windows devices.</p>
+                        <button type="button" aria-haspopup="dialog" aria-label="View project – PowerShell Utilities" class="row" hidden>View Project <span aria-hidden="true">↗</span></button>
+                        <div class="details">
+                            <p>I wrote utilities for installing software, collecting hardware hashes for Windows Autopilot and cleaning up old user profiles.</p>
+                            <p>I also like working on the bits people see. A progress indicator and a clear message about the current step make it easier to tell what a script is doing.</p>
+                            <div class="tags"><span>PowerShell</span><span>Windows</span><span>Intune</span><span>Autopilot</span></div>
+                        </div>
+                    </div>
+                </article>
+                <article class="card" data-category="Hardware">
+                    <div class="art" aria-hidden="true" style="--light:#534366; --shade:#211a2a"><img src="https://i.ibb.co/Y7pj8B41/DIY.webp" alt="" loading="lazy" onerror="this.remove()"></div>
+                    <div class="card-body">
+                        <div class="row meta">Hardware <span>Ongoing</span></div>
+                        <h3>Hardware Repair</h3>
+                        <p>Fault finding and repairs for Windows laptops and MacBooks.</p>
+                        <button type="button" aria-haspopup="dialog" aria-label="View project – Hardware Repair" class="row" hidden>View Project <span aria-hidden="true">↗</span></button>
+                        <div class="details">
+                            <p>I start by isolating the fault and checking which components still work. Repairs have included replacing screens, renewing thermal paste, upgrading SSDs and troubleshooting motherboard faults.</p>
+                            <p>I test the original issue again afterwards to make sure the device is ready to use.</p>
+                            <div class="tags"><span>Diagnostics</span><span>Repair</span><span>Hardware</span></div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section class="section about" id="about" aria-labelledby="about-heading">
             <div>
-                <h4 class="text-xl font-semibold mb-2">Hardware&nbsp;Repair</h4>
-                <div class="mb-4">
-                    <p class="text-sm mb-1">Laptop &amp; MacBook Repair</p>
-                    <div class="skill-bar"><div class="skill-progress" style="width: 86%;"></div></div>
+                <h2 id="about-heading">About <span class="accent">Me</span></h2>
+                <p>I started out as an apprentice ICT technician. These days I manage systems, troubleshoot faults and help people get back to work when their technology lets them down.</p>
+                <p>I like projects where I can work on both the hardware and the interface. With my Freeview receiver, that meant getting live TV onto the network, then going back to the 3D printer to move an aerial socket a few millimetres.</p>
+                <p>Outside of tech, I’m usually at the gym, hunting for new music or catching up on horror films. I also experiment with generative art.</p>
+                <dl>
+                    <div><dt>Age</dt><dd>22</dd></div>
+                    <div><dt>Location</dt><dd>Shropshire</dd></div>
+                    <div><dt>Email</dt><dd><a class="link" href="mailto:contact@kiancutting.com">contact@kiancutting.com</a></dd></div>
+                </dl>
+            </div>
+            <div class="experience">
+                <h3>My <span class="accent">Experience</span></h3>
+                <ol>
+                    <li>Field Support Technician<small>Current role</small></li>
+                    <li>IT Technician<small>September 2024 – April 2026</small></li>
+                    <li>Apprentice ICT Technician<small>November 2022 – September 2024</small>
+                        <small>Level 3 Information Communications Technician · Distinction</small>
+                    </li>
+                </ol>
+                <a class="link" href="https://www.linkedin.com/in/kian-cutting">View my full experience on LinkedIn ↗</a>
+            </div>
+        </section>
+        <section id="skills" class="section" aria-labelledby="skills-heading">
+            <h2 id="skills-heading">My <span class="accent">Skills</span></h2>
+            <div class="grid">
+                <div>
+                    <h3>Hardware Repair</h3>
+                    <p>Laptop &amp; MacBook Repair</p>
+                    <div class="track" role="meter" aria-label="Laptop &amp; MacBook Repair" aria-valuenow="86" aria-valuemin="0" aria-valuemax="100"><div style="width:86%"></div></div>
+                    <p>PC Building &amp; Upgrades</p>
+                    <div class="track" role="meter" aria-label="PC Building &amp; Upgrades" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"><div style="width:80%"></div></div>
+                    <p>Diagnostics &amp; Troubleshooting</p>
+                    <div class="track" role="meter" aria-label="Diagnostics &amp; Troubleshooting" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><div style="width:75%"></div></div>
                 </div>
-                <div class="mb-4">
-                    <p class="text-sm mb-1">PC Building &amp; Upgrades</p>
-                    <div class="skill-bar"><div class="skill-progress" style="width: 80%;"></div></div>
+                <div>
+                    <h3>IT Support</h3>
+                    <p>Windows &amp; macOS Administration</p>
+                    <div class="track" role="meter" aria-label="Windows &amp; macOS Administration" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"><div style="width:80%"></div></div>
+                    <p>Access Control Management</p>
+                    <div class="track" role="meter" aria-label="Access Control Management" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100"><div style="width:84%"></div></div>
+                    <p>Ticket Response Time</p>
+                    <div class="track" role="meter" aria-label="Ticket Response Time" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"><div style="width:95%"></div></div>
+                    <small>Consistently fast and effective resolution using help desk systems.</small>
                 </div>
-                <div class="mb-4">
-                    <p class="text-sm mb-1">Diagnostics &amp; Troubleshooting</p>
-                    <div class="skill-bar"><div class="skill-progress" style="width: 75%;"></div></div>
+                <div>
+                    <h3>Professional</h3>
+                    <p>Team Collaboration</p>
+                    <div class="track" role="meter" aria-label="Team Collaboration" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div style="width:100%"></div></div>
+                    <p>Customer Service</p>
+                    <div class="track" role="meter" aria-label="Customer Service" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div style="width:100%"></div></div>
+                    <p>Communication</p>
+                    <div class="track" role="meter" aria-label="Communication" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div style="width:100%"></div></div>
                 </div>
             </div>
-            <div>
-                <h4 class="text-xl font-semibold mb-2">IT&nbsp;Support</h4>
-                <div class="mb-4">
-                    <p class="text-sm mb-1">Windows &amp; macOS Administration</p>
-                    <div class="skill-bar"><div class="skill-progress" style="width: 80%;"></div></div>
-                </div>
-                <div class="mb-4">
-                    <p class="text-sm mb-1">Access Control Management</p>
-                    <div class="skill-bar"><div class="skill-progress" style="width: 84%;"></div></div>
-                </div>
-                <div class="mb-4">
-                    <p class="text-sm mb-1">Ticket Response Time</p>
-            <div class="skill-bar"><div class="skill-progress" style="width: 95%;"></div></div>
-            <p class="text-xs text-gray-500 mt-1">Consistently fast and effective resolution using help desk systems.</p>
-                </div>
-            </div>
-            <div>
-                <h4 class="text-xl font-semibold mb-2">Professional</h4>
-                <div class="mb-4">
-                    <p class="text-sm mb-1">Team Collaboration</p>
-                    <div class="skill-bar"><div class="skill-progress" style="width: 100%;"></div></div>
-                </div>
-                <div class="mb-4">
-                    <p class="text-sm mb-1">Customer Service</p>
-                    <div class="skill-bar"><div class="skill-progress" style="width: 100%;"></div></div>
-                </div>
-                <div class="mb-4">
-                    <p class="text-sm mb-1">Communication</p>
-                    <div class="skill-bar"><div class="skill-progress" style="width: 100%;"></div></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-<!-- Certificate Section -->
-<!-- Needs to Apprentership Certification Badge for ICT Level 3 -->
-
-<!-- Projects Section -->
-<section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="text-center mb-16">
-        <h2 class="text-3xl md:text-4xl font-bold mb-4">My <span class="gradient-text">Projects</span></h2>
-        <div class="w-20 h-1 gradient-bg mx-auto"></div>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <div class="project-card bg-[#2a2a2a] rounded-xl p-6 hover:shadow-lg transition-all duration-300">
-            <div class="mb-4 overflow-hidden rounded-lg">
-                <img src="https://i.ibb.co/wFBR5bTL/MOTHERBOARD.webp" alt="Project 1" class="w-full h-48 object-cover transition-transform duration-500 hover:scale-105">
-            </div>
-            <h3 class="text-xl font-semibold mb-2">Custom PC Builder</h3>
-            <p class="text-gray-400 mb-4">I design and price custom PC builds with compatibility checks—delivering high-performance, reliable systems tailored to your needs.</p>
-            <div class="flex flex-wrap gap-2 mb-4">
-                <span class="text-xs bg-purple-900 bg-opacity-50 px-2 py-1 rounded">Hardware</span>
-                <span class="text-xs bg-purple-900 bg-opacity-50 px-2 py-1 rounded">Design</span>
-                <span class="text-xs bg-purple-900 bg-opacity-50 px-2 py-1 rounded">Optimization</span>
-            </div>
-            <button class="view-project-btn" onclick="openProjectModal('pc')">
-                View Project <i class="fas fa-arrow-right ml-2"></i>
-            </button>
-        </div>
-        <div class="project-card bg-[#2a2a2a] rounded-xl p-6 hover:shadow-lg transition-all duration-300">
-          <div class="mb-4 overflow-hidden rounded-lg relative project-slideshow h-48 group">
-            <img src="https://i.ibb.co/Z3d8npg/WEBSITE-MOCK-1-1.webp"
-                 alt="School Dashboard"
-                 class="absolute inset-0 w-full h-full object-cover transition-all duration-500 opacity-100 scale-100 group-hover:scale-105">
-
-            <img src="https://i.ibb.co/5hz8zvHM/WEBSITE-MOCK-2-2.webp"
-                 alt="School Dashboard"
-                 class="absolute inset-0 w-full h-full object-cover transition-all duration-500 opacity-0 scale-100 group-hover:scale-105">
-          </div>
-          <p class="text-gray-400 mb-4">An easy-access dashboard that auto-signs users with Google OAuth and syncs Classroom, Drive and Gmail into a modern, easy-to-view interface — includes quicklinks to streamline daily tasks.</p>
-          <div class="flex flex-wrap gap-2 mb-4">
-              <span class="text-xs bg-purple-900 bg-opacity-50 px-2 py-1 rounded">Google OAuth</span>
-              <span class="text-xs bg-purple-900 bg-opacity-50 px-2 py-1 rounded">Classroom Sync</span>
-              <span class="text-xs bg-purple-900 bg-opacity-50 px-2 py-1 rounded">Drive &amp; Gmail</span>
-              <span class="text-xs bg-purple-900 bg-opacity-50 px-2 py-1 rounded">Quicklinks</span>
-              <span class="text-xs bg-purple-900 bg-opacity-50 px-2 py-1 rounded">Modern UI</span>
-          </div>
-          <button class="view-project-btn" onclick="openProjectModal('dash')">
-              View Project <i class="fas fa-arrow-right ml-2"></i>
-          </button>
-        </div>
-        <div class="project-card bg-[#2a2a2a] rounded-xl p-6 hover:shadow-lg transition-all duration-300">
-            <div class="mb-4 overflow-hidden rounded-lg">
-                <img src="https://i.ibb.co/Y7pj8B41/DIY.webp" alt="Project 3" class="w-full h-48 object-cover transition-transform duration-500 hover:scale-105">
-            </div>
-            <h3 class="text-xl font-semibold mb-2">Hardware Repair</h3>
-            <p class="text-gray-400 mb-4">Diagnosed and repaired various hardware issues including laptop components, ensuring devices like MacBooks and Windows laptops were restored to full functionality.</p>
-            <div class="flex flex-wrap gap-2 mb-4">
-                <span class="text-xs bg-purple-900 bg-opacity-50 px-2 py-1 rounded">Diagnostics</span>
-                <span class="text-xs bg-purple-900 bg-opacity-50 px-2 py-1 rounded">Repair</span>
-                <span class="text-xs bg-purple-900 bg-opacity-50 px-2 py-1 rounded">Hardware</span>
-            </div>
-            <button class="view-project-btn" onclick="openProjectModal('repair')">
-                View Project <i class="fas fa-arrow-right ml-2"></i>
-            </button>
-        </div>
-    </div>
-</section>
-
-<!-- Footer -->
-<footer class="py-10 bg-[#1b1b1b] text-center text-gray-500 text-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row justify-between items-center">
-            <div class="mb-4 md:mb-0">
-                <p>Made by Kian Cutting</p>
-            </div>
-            <div class="flex space-x-6">
-                <a href="https://github.com/K1AN-CUTTING" class="text-gray-400 hover:text-purple-400 transition-colors duration-300" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-github text-xl"></i>
-                </a>
-                <!-- <a href="https://www.linkedin.com/in/kiancutting" class="text-gray-400 hover:text-purple-400 transition-colors duration-300" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-linkedin text-xl"></i>
-                </a> -->
-                <!-- <a href="https://twitter.com/" class="text-gray-400 hover:text-purple-400 transition-colors duration-300" target="_blank" rel="noopener noreferrer">
-                    <i class="fab fa-twitter text-xl"></i>
-                </a> -->
-                <a href="mailto:contact@kiancutting.com" class="text-gray-400 hover:text-purple-400 transition-colors duration-300">
-                    <i class="fas fa-envelope text-xl"></i>
-                </a>
+        </section>
+    </main>
+    <footer>
+        <div class="row wrap">
+            <a href="#home">Made by Kian Cutting ↑</a>
+            <div class="row">
+                <a href="https://github.com/kianmarkcutting">GitHub ↗</a>
+                <a href="https://www.linkedin.com/in/kian-cutting">LinkedIn ↗</a>
+                <a href="mailto:contact@kiancutting.com">Email ↗</a>
             </div>
         </div>
-    </div>
-</footer>
-
-<!-- ── Project Modal ── -->
-<div id="project-modal-backdrop" onclick="closeOnBackdrop(event)">
-    <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <button class="modal-x-btn" onclick="closeProjectModal()" aria-label="Close">✕</button>
-        <img id="modal-img" class="modal-img" src="" alt="">
-        <div class="modal-body">
-            <h2 id="modal-title" class="modal-title"></h2>
-            <div id="modal-tags" class="modal-tags"></div>
-            <p id="modal-desc" class="modal-desc"></p>
-            <button class="modal-close-btn" onclick="closeProjectModal()">Close</button>
+    </footer>
+    <dialog id="project" aria-labelledby="project-title">
+        <form method="dialog"><button type="submit" aria-label="Close project" autofocus>×</button></form>
+        <div class="preview"></div>
+        <div class="content">
+            <div class="row meta"></div>
+            <h2 id="project-title"></h2>
+            <div class="details"></div>
         </div>
-    </div>
-</div>
+    </dialog>
+    <script>
+        const cards = document.querySelectorAll('.card');
+        const filters = document.querySelector('.filters');
+        const dialog = document.querySelector('#project');
 
-<script>
-    // Mobile menu toggle
-    const menuBtn = document.getElementById('menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-
-    menuBtn.addEventListener('click', () => {
-        menuBtn.classList.toggle('active');
-        mobileMenu.classList.toggle('show');
-    });
-
-    // Smooth scrolling for all links
-    document.querySelectorAll('a.smooth-scroll').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            
-            if (menuBtn.classList.contains('active')) {
-                menuBtn.classList.remove('active');
-                mobileMenu.classList.remove('show');
+        filters.addEventListener('click', event => {
+            const chosen = event.target.closest('button');
+            if (!chosen) return;
+            const category = chosen.textContent.trim();
+            for (const button of filters.querySelectorAll('button')) {
+                button.setAttribute('aria-pressed', String(button === chosen));
             }
-
-            document.querySelector(this.getAttribute('href')).scrollIntoView({
-                behavior: 'smooth'
-            });
-        });
-    });
-
-    // Animate elements when they come into view
-    const fadeElements = document.querySelectorAll('.fade-in');
-    
-    const fadeInObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('animate-fadeIn');
-                fadeInObserver.unobserve(entry.target);
+            for (const card of cards) {
+                card.hidden = category !== 'All' && card.dataset.category !== category;
             }
         });
-    }, { threshold: 0.1 });
+        filters.hidden = false;
 
-    fadeElements.forEach(element => {
-        fadeInObserver.observe(element);
-    });
-
-    // Animate skill bars on scroll
-    const skillBars = document.querySelectorAll('.skill-progress');
-    
-    const skillObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const width = entry.target.style.width;
-                entry.target.style.width = '0';
-                setTimeout(() => {
-                    entry.target.style.width = width;
-                }, 100);
-                skillObserver.unobserve(entry.target);
+        function openProject(card) {
+            const art = card.querySelector('.art').cloneNode(true);
+            // Give the enlarged illustration its own gradient IDs.
+            for (const gradient of art.querySelectorAll('[id]')) {
+                const id = gradient.id;
+                gradient.id = 'large-' + id;
+                for (const shape of art.querySelectorAll('[fill="url(#' + id + ')"]')) {
+                    shape.setAttribute('fill', 'url(#' + gradient.id + ')');
+                }
             }
-        });
-    }, { threshold: 0.5 });
-
-    skillBars.forEach(bar => {
-        skillObserver.observe(bar);
-    });
-
-    document.querySelectorAll('.project-slideshow').forEach(slideshow => {
-      const images = slideshow.querySelectorAll('img');
-      let current = 0;
-
-      setInterval(() => {
-        images[current].classList.remove('opacity-100');
-        images[current].classList.add('opacity-0');
-
-        current = (current + 1) % images.length;
-
-        images[current].classList.remove('opacity-0');
-        images[current].classList.add('opacity-100');
-      }, 7000);
-    });
-
-    // ── Project Modal data & helpers ──
-    const projectData = {
-        pc: {
-            title: 'Custom PC Builder',
-            img: 'https://i.ibb.co/wFBR5bTL/MOTHERBOARD.webp',
-            tags: ['Hardware', 'Design', 'Optimization'],
-            desc: "I design and price custom PC builds with full compatibility checks—delivering high-performance, reliable systems tailored to your needs. From budget gaming rigs to professional workstations, every build is carefully spec'd for performance, thermals, and value."
-        },
-        dash: {
-            title: 'School Dashboard',
-            img: 'https://i.ibb.co/Z3d8npg/WEBSITE-MOCK-1-1.webp',
-            tags: ['Google OAuth', 'Classroom Sync', 'Drive & Gmail', 'Quicklinks', 'Modern UI'],
-            desc: 'An easy-access dashboard that auto-signs users in with Google OAuth and syncs Classroom, Drive and Gmail into a modern, easy-to-view interface — includes quicklinks to streamline daily tasks for students and staff alike.'
-        },
-        repair: {
-            title: 'Hardware Repair',
-            img: 'https://i.ibb.co/Y7pj8B41/DIY.webp',
-            tags: ['Diagnostics', 'Repair', 'Hardware'],
-            desc: 'Diagnosed and repaired various hardware issues including laptop components, ensuring devices like MacBooks and Windows laptops were restored to full functionality. Work included screen replacements, thermal repasting, SSD upgrades, and motherboard-level troubleshooting.'
+            dialog.querySelector('.preview').replaceChildren(art);
+            dialog.querySelector('.meta').innerHTML = card.querySelector('.meta').innerHTML;
+            dialog.querySelector('h2').textContent = card.querySelector('h3').textContent;
+            dialog.querySelector('.details').innerHTML = card.querySelector('.details').innerHTML;
+            dialog.showModal();
+            dialog.scrollTop = 0;
         }
-    };
+        if (typeof dialog.showModal === 'function') {
+            for (const card of cards) {
+                const button = card.querySelector('button');
+                button.addEventListener('click', () => openProject(card));
+                button.hidden = false;
+                card.querySelector('.details').hidden = true;
+            }
+            dialog.addEventListener('click', event => {
+                if (event.target === dialog) dialog.close();
+            });
+            dialog.addEventListener('close', () => dialog.querySelector('.preview').replaceChildren());
+        }
 
-    function openProjectModal(key) {
-        const p = projectData[key];
-        if (!p) return;
-        document.getElementById('modal-img').src = p.img;
-        document.getElementById('modal-img').alt = p.title;
-        document.getElementById('modal-title').textContent = p.title;
-        document.getElementById('modal-desc').textContent = p.desc;
-        document.getElementById('modal-tags').innerHTML = p.tags.map(t => `<span class="modal-tag">${t}</span>`).join('');
-        document.getElementById('project-modal-backdrop').classList.add('open');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeProjectModal() {
-        document.getElementById('project-modal-backdrop').classList.remove('open');
-        document.body.style.overflow = '';
-    }
-
-    function closeOnBackdrop(e) {
-        if (e.target === document.getElementById('project-modal-backdrop')) closeProjectModal();
-    }
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeProjectModal();
-    });
-</script>
+        const navLinks = Array.from(document.querySelectorAll('nav a'));
+        const sections = navLinks.map(link => document.querySelector(link.hash));
+        function highlightSection() {
+            const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+            let current = 0;
+            sections.forEach((section, index) => {
+                if (section.getBoundingClientRect().top <= 125 || atEnd) current = index;
+            });
+            navLinks.forEach((link, index) => {
+                if (index === current) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
+            });
+        }
+        window.addEventListener('scroll', highlightSection, { passive: true });
+        window.addEventListener('resize', highlightSection);
+        highlightSection();
+    </script>
 </body>
 </html>
